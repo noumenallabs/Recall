@@ -1,26 +1,15 @@
-import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
-import { RecallProvider } from '../components/recall/RecallProvider';
+import type {Metadata,Viewport} from 'next';
+import type {ReactNode} from 'react';
 import './globals.css';
+import './style.css';
 
-export const metadata: Metadata = {
-  title: 'Recall — NEET PG & INI-CET',
-  description:
-    'Turn every mistake from Marrow, PrepLadder, Cerebellum, or Anki into durable clinical recall.',
-  manifest: '/manifest.json',
+export const metadata:Metadata={
+ title:'Recall · Traps found',
+ description:'Find the answers you got wrong without doubting them, and fix them in two minutes a day.',
+ manifest:'/manifest.json',
 };
+export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:[{media:'(prefers-color-scheme: light)',color:'#F4F1EA'},{media:'(prefers-color-scheme: dark)',color:'#15171C'}]};
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html
-      lang="en"
-      data-theme="system"
-      data-text-scale="md"
-      suppressHydrationWarning
-    >
-      <body>
-        <RecallProvider>{children}</RecallProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({children}:{children:ReactNode}){
+ return <html lang="en-IN"><body>{children}</body></html>;
 }

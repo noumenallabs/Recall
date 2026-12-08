@@ -47,7 +47,7 @@ function build(){
    disableSignUp:true,otpLength:6,expiresIn:300,allowedAttempts:3,storeOTP:'hashed',
    async sendVerificationOTP({email,otp,type}){
     if(type!=='sign-in')return;
-    await mail.sendMail({from:cfg.from,to:email,subject:'Your Recall reviewer code',text:`Your sign-in code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`});
+    await mail.sendMail({from:cfg.from,to:email,subject:'Your Recall sign-in code',text:`Your sign-in code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`});
    }
   }),nextCookies()]
  });
@@ -90,7 +90,7 @@ async function budget(email:string,kind:string,limit:number){
 export function errorCode(error:unknown){
  return typeof error==='object'&&error&&'code' in error&&typeof error.code==='string'?error.code:undefined;
 }
-async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>){
+export async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>){
  const user=await verifiedUser();
  if(!user)return null;
  const c=await provider().reviewDb.connect();
